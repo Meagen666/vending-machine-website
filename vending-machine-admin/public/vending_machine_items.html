@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="./css/styles2.css">
+    
+</head>
+<body onload="loadSingleVendingMachine(), loadVendingMachineItems()">
+    <div class="nav-header">
+        <a class="navbar-brand" href="#"><img src="./images/tplogo.png" alt="">
+            <img src="./images/temaseklogo.png" alt="tplogo">
+        </a>
+        <div class="right-nav-header">
+            <div class="icon-bar">
+                <a href="./vending_machine.html"><i class="fa fa-home"></i></a>
+            </div>
+        </div>
+    </div>
+    <section class="main-content">
+        <div class="left-section">
+            <div id="dynamicVendingMachineDataList" class="vending-machine-display"></div>
+        </div>
+        <div class="right-section">
+            <h2>Items in Vending Machine</h2>
+            <div class="item-list">
+                <div id="itemListContainer"></div>
+            </div>
+            
+            <div id="itemList" class="item-list"></div>
+        </div>
+    </section>
+    <!----Add---->
+    <button id="addItemBtn" class="addbutton"><i class="fa fa-plus"></i>Add Vending Machine Item</button>
+    <div id="addModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="closeBtn">&times;</span>
+                <h3>Add New Item</h3>
+            </div>
+            <div class="modal-body">
+                <form id="insertForm" method="post" onsubmit="addVendingMachineData();return false">
+                    <div class="form-item">
+                        <div class="item-image-section">
+                            <img src="./images/white.png" alt="Item Image" class="item-image" id="addImagePreview">
+                            <input type="text" id="image_url_add" class="item-image-input" name="item_image" maxlength="255" placeholder="image url" required>
+                        </div>
+                        <div class="form-details">
+                            <input type="text" id="item_name_add" class="item_name_add" name="item_name" maxlength="255" placeholder="Item Name" required>
+                            <input type="number" id="item_price_add" name="item_cost" step="0.01" min="0" placeholder="Price" class="item_cost_add" required>
+                            <input type="number" id="item_quantity_add" name="item_quantity" step="1" min="0" placeholder="Quantity" required>
+                            <select id="availability_add" name="availability" required onchange="handleAvailabilityChange(this.value, 'item_quantity_add')">
+                                <option value="1">Available</option>
+                                <option value="0">Unavailable</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type ="submit" id="submit_button">Add Item</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+
+    <!----Update---->
+
+    <div id="updateModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <span class="closeUpdateBtn">&times;</span>
+                <h3>Update Item</h3>
+            </div>
+            <div class="modal-body">
+                <form id="updateForm" method="post" onsubmit="updateItem(event);return false">
+                    <div class="form-item">
+                        <div class="item-image-section">
+                            <img src="./images/white.png" alt="Item Image" class="item-image" id="updateImagePreview" >
+                            <input type="text" id="image_url_update" class="item-image-input" name="item_image" maxlength="255" placeholder="image url" required >
+                        </div>
+                        <div class="form-details">
+                            <input type="text" id="item_name_update" class="item_name_update" name="item_name" maxlength="100" placeholder="Item Name" required>
+                            <input type="number" id="item_price_update" name="item_cost" step="0.01" min="0" placeholder="Price" class="item_cost_add" required>
+                            <input type="number" id="item_quantity_update" name="item_quantity" step="1" min="0" placeholder="Quantity" required onchange="handleAvailabilityChange(this.value, 'item_quantity_update')">
+                            <select id="availability_update" name="availability" required>
+                                <option value="1">Available</option>
+                                <option value="0">Unavailable</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button type ="submit" id="submit_button">Update</button>
+                </form>
+            </div>
+        </div>
+    </div>
+
+
+<script src="./js/vending_machine.js"></script>
+</body>
+</html>

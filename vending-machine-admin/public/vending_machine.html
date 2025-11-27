@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Vending Machines on TP Campus</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css">
+    <link rel="stylesheet" href="./css/styles.css">
+</head>
+<body onload="loadVendingMachineData()">
+    <nav class="navbar">
+        <div class="container-fluid main-nav">
+                <a class="navbar-brand" href="#"><img src="./images/tplogo.png" alt="">
+                    <img src="./images/temaseklogo.png" alt="tplogo">
+                </a>
+
+                <div class="right-nav">
+                    <!-- Icon Bar -->
+                    <div class="icon-bar">
+                        <a href="#"><i class="fa fa-bell"></i></a> 
+                        <a href="#"><i class="fa fa-user"></i></a>
+                    </div>
+                </div>
+        </div>
+    </nav>
+    
+
+    <section class="hero-section">
+        <div class="image-slider">
+            <div class="image-slider">
+                <div class="slide" style="background-image: url('./images/hero1.jpg');"></div>
+                <div class="slide" style="background-image: url('./images/hero2.jpg');"></div>
+                <div class="slide" style="background-image: url('./images/hero3.jpg');"></div>
+            </div>
+        <div class="hero-overlay"></div>
+        <div class="container hero-container">
+            <div class="hero-text-content"> 
+                <h1 class="hero-title">Effortless Vending Machine Management on TP Campus</h2>
+                <p class="hero-tag">Streamline the process of logging and managing vending machine inventory across campus. Our platform is designed for administrators to efficiently track inventory locations, and ensure every machine is well-stocked and operational.</p>
+            </div>
+            <form action="" class="search-bar">
+                <input type="text" id="search" placeholder="Search vending machines by school" autocomplete="off"/>
+                <button type="button" id="search-btn"><i class="fa fa-search"></i></button>
+                <ul id="autocomplete-list" class="autocomplete-list"></ul>
+            </form>
+        </div>
+    </section>
+
+
+    <!-- Vending Machine Display -->
+     <section class="display">
+        <h2>Vending Machines by School</h2>
+        <div id="dynamicVendingMachineDataList" class="vending-machine-container">
+        </div>
+     </section>
+</body>
+<script src="./js/vending_machine.js"></script>
+</html>
